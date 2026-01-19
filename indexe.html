@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Dr Amine Berghiche – Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      /* THÈME SOMBRE "TECH & SCIENCE" */
+      --bg-body: #0f172a;       /* Bleu nuit très profond */
+      --bg-card: #1e293b;       /* Gris anthracite bleuté */
+      --text-main: #f1f5f9;     /* Blanc cassé */
+      --text-muted: #94a3b8;    /* Gris clair pour les détails */
+      --primary: #38bdf8;       /* Cyan lumineux (Science/IA) */
+      --secondary: #818cf8;     /* Indigo doux */
+      --border: #334155;        /* Bordure subtile */
+      --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* --- NAVIGATION --- */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+    nav ul { list-style: none; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+    nav a {
+      color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      transition: color 0.3s; cursor: pointer;
+    }
+    nav a:hover { color: var(--primary); }
+
+    /* --- HEADER (Héros) --- */
+    header {
+      background: linear-gradient(160deg, #0f172a 0%, #172554 100%);
+      text-align: center;
+      padding: 5rem 1rem 6rem;
+      margin-bottom: -3rem;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    }
+
+    .avatar-container {
+      width: 170px; height: 170px; margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      border: 4px solid rgba(56, 189, 248, 0.3); /* Bordure Cyan */
+      background: var(--bg-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-glow);
+      position: relative;
+    }
+
+    .avatar-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .avatar-container:hover .avatar-img { transform: scale(1.05); }
+
+    header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #fff; font-weight: 700; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+    header .subtitle { font-size: 1.15rem; color: #cbd5e1; font-weight: 300; margin-bottom: 1.5rem; }
+    
+    .contact-info span {
+      display: inline-block;
+      background: rgba(255,255,255,0.05);
+      padding: 5px 15px; border-radius: 20px;
+      margin: 5px; font-size: 0.9rem; border: 1px solid var(--border);
+      color: var(--primary);
+    }
+
+    /* --- CONTENU --- */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+
+    section {
+      background: var(--bg-card);
+      margin: 2rem 0; padding: 2.5rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      color: var(--primary); border-bottom: 2px solid var(--secondary);
+      display: inline-block; margin-bottom: 2rem; padding-bottom: 5px;
+      font-size: 1.8rem;
+    }
+
+    /* --- GRILLES --- */
+    .two-cols { display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; align-items: start; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    
+    .stat-box {
+      background: #0f172a; padding: 1rem; border-radius: 10px; text-align: center; border: 1px solid var(--border);
+    }
+    .stat-num { font-size: 1.8rem; font-weight: bold; color: var(--secondary); display: block;}
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; }
+
+    /* --- CARTES PROJETS --- */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+    
+    .project-card {
+      background: #0f172a; border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s; display: flex; flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+
+    /* Images Projets */
+    .project-img {
+      width: 100%; height: 200px; object-fit: cover;
+      border-bottom: 1px solid var(--border);
+      background-color: #0f172a; /* Fallback color */
+    }
+    
+    .project-content { padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column; }
+    .project-card h3 { color: #fff; margin-bottom: 0.5rem; font-size: 1.3rem; }
+    
+    .tag { 
+      background: rgba(56, 189, 248, 0.1); color: var(--primary); 
+      font-size: 0.75rem; padding: 4px 10px; border-radius: 10px; 
+      text-transform: uppercase; font-weight: bold; align-self: flex-start; margin-bottom: 10px;
+    }
+    
+    .project-card ul { margin-top: auto; padding-left: 1.2rem; font-size: 0.9rem; color: var(--text-muted); padding-top: 1rem;}
+    .project-card li { margin-bottom: 0.5rem; }
+
+    /* --- LIENS & FOOTER --- */
+    a.link { color: var(--primary); text-decoration: none; border-bottom: 1px dotted var(--primary); transition: 0.2s;}
+    a.link:hover { color: #fff; border-bottom-style: solid; }
+
+    footer { text-align: center; margin-top: 5rem; color: var(--text-muted); font-size: 0.9rem; padding-bottom: 2rem;}
+
+    @media (max-width: 768px) {
+      .two-cols { grid-template-columns: 1fr; }
+      header { padding: 4rem 1rem 5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Profil</a></li>
+      <li><a onclick="document.getElementById('ia').scrollIntoView({behavior:'smooth'})">Recherche & IA</a></li>
+      <li><a onclick="document.getElementById('cvc').scrollIntoView({behavior:'smooth'})">Enseignement</a></li>
+      <li><a onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="avatar-container">
+      <img src="cv picture.jpg" alt="Dr Amine Berghiche" class="avatar-img" onerror="this.src='https://via.placeholder.com/170x170/1e293b/38bdf8?text=AB'">
+    </div>
+    
+    <h1>Dr Amine BERGHICHE</h1>
+    <p class="subtitle">Enseignant‑Chercheur Sciences Vétérinaires · Microbiologie & IA</p>
+    <div class="contact-info">
+      <span>📍 Souk Ahras, Algérie</span>
+      <span>📞 +213 (0) 676 30 51 09</span>
+      <span>📧 a.berghiche@univ-soukahras.dz</span>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section id="about">
+      <h2>Profil Hybride</h2>
+      <div class="two-cols">
+        <div>
+          <p>Docteur en Sciences Vétérinaires avec plus de <strong>9 ans d’expérience</strong>. Je combine l'expertise biologique (Microbiologie, Toxicologie) avec la puissance de la <strong>Data Science</strong> (IA, Modélisation ANFIS) pour résoudre des problèmes complexes comme l'antibiorésistance.</p>
+          <p style="margin-top:1rem; color:var(--text-muted)">
+            Mes travaux de recherche actuels se concentrent sur l'utilisation de l'intelligence artificielle pour prédire les phénomènes biologiques et optimiser la santé animale.
+          </p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-num">30+</span>
+                <span class="stat-label">Publications</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-num">40+</span>
+                <span class="stat-label">Étudiants</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-num">9</span>
+                <span class="stat-label">Ans Exp.</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-num">IA</span>
+                <span class="stat-label">Expertise</span>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ia">
+      <h2>Recherche & Intelligence Artificielle</h2>
+      <div class="projects-grid">
+        
+        <div class="project-card">
+          <img src="projet1.jpg" alt="Modèle ANFIS" class="project-img" onerror="this.style.display='none'">
+          
+          <div class="project-content">
+            <span class="tag">Modélisation IA</span>
+            <h3>Prédiction Antibiorésistance (ANFIS)</h3>
+            <p style="font-size:0.95rem; color:var(--text-muted)">Développement d'un système neuro-flou (ANFIS) pour prédire la résistance d'<i>E. Coli</i>.</p>
+            <ul>
+              <li>Performance : <strong>R² > 0.97</strong> et RMSE < 0.2.</li>
+              <li>Comparaison : Supérieur aux réseaux de neurones classiques.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <img src="projet2.jpg" alt="Réseaux de Neurones" class="project-img" onerror="this.style.display='none'">
+          
+          <div class="project-content">
+            <span class="tag">Deep Learning</span>
+            <h3>IA & Parasitologie Aviaire</h3>
+            <p style="font-size:0.95rem; color:var(--text-muted)">Utilisation de réseaux de neurones pour la détection précoce de la coccidiose via IoT.</p>
+            <ul>
+              <li>Technologie : Capteurs d'ambiance et vision par ordinateur.</li>
+              <li>Impact : Réduction de l'usage médicamenteux.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-img" style="display:flex; align-items:center; justify-content:center; background:#1e293b; color:var(--primary); font-size:3rem;">🧬</div>
+          <div class="project-content">
+            <span class="tag">Microbiologie</span>
+            <h3>Détection des Résidus</h3>
+            <p style="font-size:0.95rem; color:var(--text-muted)">Analyse toxicologique des résidus d'antibiotiques (Colistine, Macrolides) dans les viandes.</p>
+            <ul>
+              <li>Publication : Global Veterinaria (2017).</li>
+              <li>Impact : Sécurité alimentaire et santé publique.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="cvc">
+      <h2>Enseignement Universitaire</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+        <div>
+          <h3 style="color:#fff; border-left:3px solid var(--primary); padding-left:10px;">Sciences Vétérinaires</h3>
+          <ul style="margin-top:1rem; list-style:none; padding:0; color:var(--text-muted);">
+            <li>• Biostatistique (Licence/Master/Doctorat)</li>
+            <li>• Bio-informatique & Outils numériques</li>
+            <li>• Physiologie & Toxicologie</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="color:#fff; border-left:3px solid var(--secondary); padding-left:10px;">Sciences Agronomiques</h3>
+          <ul style="margin-top:1rem; list-style:none; padding:0; color:var(--text-muted);">
+            <li>• Microbiologie Générale</li>
+            <li>• Écologie et Écotoxicologie</li>
+            <li>• Informatique Médicale (Annexe Médecine)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Me Contacter</h2>
+      <div style="text-align:center;">
+        <p style="font-size:1.1rem;">Ouvert aux collaborations en R&D Biologie, IA ou Projets Industriels.</p>
+        <div style="margin-top:2rem; display:flex; justify-content:center; gap:2rem; flex-wrap:wrap;">
+            <a href="mailto:amine.berghiche@gmail.com" style="background:var(--primary); color:#0f172a; padding:10px 25px; border-radius:30px; text-decoration:none; font-weight:bold;">Envoyer un Email</a>
+            <a href="#" style="border:1px solid var(--text-muted); color:var(--text-main); padding:10px 25px; border-radius:30px; text-decoration:none;">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    &copy; 2025 – Dr Amine Berghiche. Portfolio Professionnel.
+  </footer>
+
+</body>
+</html>
